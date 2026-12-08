@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEXUS INFINITY - Conserjería</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#14213d;--a:#2748c8;--l:#ffc857;--bg:#eef1f6;--g:#5d6782;--line:#e1e6f0;--ok:#128a5a;--w:#995b00;--r:#c9304a}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Figtree,system-ui,sans-serif}
+[hidden]{display:none!important}
+body{background:#0c1428;color:var(--n);display:flex;justify-content:center;align-items:center;min-height:100vh;min-height:100dvh;overflow:hidden}
+#phone{width:408px;height:862px;flex:none;background:var(--bg);border:9px solid #151c3d;border-radius:40px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+h1,h2,h3,.num{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif}
+header{background:var(--n);color:#fff;padding:18px 16px 12px;display:flex;gap:10px;align-items:center}
+header h1{flex:1;font-size:19px}header small{display:block;font:700 9.5px Figtree,sans-serif;letter-spacing:1.4px;color:var(--l)}
+header button{width:38px;height:38px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:16px;cursor:pointer;position:relative}
+#badge{position:absolute;top:-5px;right:-5px;background:var(--r);font-size:10.5px;font-weight:700;min-width:18px;line-height:18px;border-radius:9px}#badge:empty{display:none}
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:16px}
+nav{display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 4px 9px}
+nav button{flex:1;border:0;background:none;font-size:11px;color:var(--g);cursor:pointer;padding:5px 0}
+nav button.on{color:var(--n);font-weight:700}
+nav i{display:grid;place-items:center;width:46px;height:28px;margin:0 auto 2px;border-radius:20px}nav .on i{background:var(--l)}
+svg.ic{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+h3{font-size:16px;margin:18px 2px 10px}
+p{font-size:12.5px;color:var(--g);line-height:1.5;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.row>div{min-width:0;font-size:14px;overflow-wrap:anywhere}
+.tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;background:#e8eeff;color:var(--a)}
+.ok{background:#e2f6ec;color:var(--ok)}.pen{background:#fff1da;color:var(--w)}.bad{background:#fde6ea;color:var(--r)}
+.btn{display:block;width:100%;border:1.5px solid var(--a);border-radius:30px;background:var(--a);color:#fff;font-weight:600;font-size:13.5px;padding:11px;margin-top:9px;cursor:pointer;text-align:center}
+.btn.alt{background:#fff;color:var(--a);border-color:#c9d2f0}.btn.red{background:var(--r);border-color:var(--r)}
+.two{display:flex;gap:8px}.two>*{flex:1}
+label{display:block;font-size:12px;color:var(--g);margin:9px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8ddee;border-radius:12px;background:#fafbfe;font-size:14px;color:var(--n)}
+:focus-visible{outline:3px solid var(--l);outline-offset:2px}
+.camera{display:block;border:2px dashed #8d9ac4;border-radius:14px;text-align:center;padding:18px;font-weight:600;font-size:13.5px;color:var(--a);cursor:pointer;margin-top:10px;background:#f7f9ff}
+.shot{display:block;width:100%;max-height:190px;object-fit:contain;background:#dfe4f0;border-radius:12px;margin-top:10px}
+.thumb{width:58px;height:58px;border-radius:10px;object-fit:cover;background:#dfe4f0;border:0;padding:0;flex:none;overflow:hidden;cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.tabs{display:flex;gap:2px;background:#dfe4f0;border-radius:30px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;border-radius:30px;padding:8px 2px;font-size:12px;font-weight:600;color:var(--n);cursor:pointer}.tabs .on{background:var(--n);color:#fff}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:left;cursor:pointer;color:var(--n);font-size:12.5px}
+.num{display:block;font-size:30px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 6px}
+.tile{border:0;background:none;font-size:11.5px;font-weight:500;color:var(--n);cursor:pointer;line-height:1.25}
+.tile i{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 7px;border-radius:16px;background:#e9edfb;color:var(--a)}
+.units{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.unit{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;cursor:pointer;color:var(--n)}
+.unit b{font:700 22px 'Bricolage Grotesque',sans-serif;display:block}
+#modal{position:absolute;inset:0;background:#0b1437bb;display:none;align-items:flex-end;z-index:5}
+#sheet{background:#fff;width:100%;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:18px}
+#login{position:absolute;inset:0;z-index:4;background:var(--n);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:30px;overflow:auto}
+#login label{color:#cfd6ff}#login .btn{background:var(--l);border-color:var(--l);color:var(--n);margin-top:18px}
+@media(max-width:480px){
+ #phone{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0;zoom:1!important}
+ header{padding-top:calc(14px + env(safe-area-inset-top))}nav{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+ input,select,textarea{font-size:16px}
+}
+.card.urgent{border:2px solid var(--r)}
+.banner{display:block;width:100%;border:0;border-radius:14px;background:var(--r);color:#fff;text-align:left;padding:12px 14px;margin-bottom:10px;font-weight:600;font-size:13.5px;cursor:pointer}
+.frame{display:block;width:100%;border-radius:12px;margin-top:10px;border:0;padding:0;background:#222c45}
+.sim{display:grid;gap:8px}
+.sim .btn{margin:0}
+</style>
+</head>
+<body>
+<div id="phone">
+ <div id="login" onkeydown="if(event.key=='Enter'&&event.target.tagName=='INPUT')start()">
+  <h2 style="font-size:30px">NEXUS INFINITY</h2><p style="color:var(--l)">CORPORATION</p>
+  <p style="color:#cfd6ff;margin:14px 0 24px">Conserjería del Condominio Demo</p>
+  <label for="who">Nombre del conserje</label><input id="who" value="Conserje de turno">
+  <label for="turn">Turno</label><select id="turn"><option>Mañana (06:00 - 14:00)</option><option>Tarde (14:00 - 22:00)</option><option>Noche (22:00 - 06:00)</option><option>12 horas día (06:00 - 18:00)</option><option>12 horas noche (18:00 - 06:00)</option><option>24 horas (06:00 - 06:00)</option></select>
+  <button type="button" class="btn" onclick="start()">Iniciar turno</button>
+  <p style="color:#9aa5d8;margin-top:18px;text-align:center">Prototipo demostrativo con datos ficticios</p>
+ </div>
+ <header><button onclick="go('inicio')" aria-label="Inicio">‹</button><h1><small>NEXUS INFINITY CORPORATION</small><span id="title"></span></h1><button onclick="go('alertas')" aria-label="Alertas"><span id="bell"></span><span id="badge"></span></button></header>
+ <main id="view"></main>
+ <nav id="nav"></nav>
+ <div id="modal"><div id="sheet" role="dialog" aria-modal="true"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>day(0);
+const fdate=d=>d.split('-').reverse().join('/');
+const hhmm=()=>new Date().toTimeString().slice(0,5);
+const stamp=()=>fdate(today())+' '+hhmm();
+let me={n:'',t:''},cur='inicio',F={},photo='';
+
+const UNITS=['1A','1B','2A','2B','3A','3B','4A','4B','5A','5B'];
+const OWNERS={'1A':'Familia Vargas (demo)','1B':'Rosa Quiroga (demo)','2A':'Luis Camacho (demo)','2B':'Familia Soliz (demo)','3A':'Patricia Rocha (demo)','3B':'Jorge Arce (demo)','4A':'Familia Terrazas (demo)','4B':'Carlos Mendoza (demo)','5A':'Daniela Ortiz (demo)','5B':'Mario Peña (demo)'};
+const INFO={'4B':{role:'Inquilino',people:3,car:'1234ABC',park:'P-12'},'2A':{role:'Propietario',people:2,car:'5678XYZ',park:'P-04'},'3B':{role:'Propietario',people:4,car:'2468KLM',park:'P-09'}};
+
+const D={
+ mail:[
+  {id:1,u:'4B',type:'Paquete',from:'Courier',at:fdate(today())+' 09:15',code:'4821',status:'Por entregar',photo:'',by:''},
+  {id:2,u:'4B',type:'Sobre',from:'Banco',at:fdate(day(-3))+' 11:40',code:'1175',status:'Por entregar',photo:'',by:''},
+  {id:3,u:'2A',type:'Sobre',from:'Notaría',at:fdate(day(-5))+' 16:05',code:'3302',status:'Entregado',photo:'',by:'Luis Camacho, '+fdate(day(-4))}],
+ bills:[
+  {id:1,u:'4B',service:'Luz',amount:186.4,due:day(4),at:fdate(day(-2))+' 10:00',photo:''},
+  {id:2,u:'2A',service:'Agua',amount:64,due:day(7),at:fdate(day(-1))+' 10:20',photo:''}],
+ res:[
+  {id:1,u:'4B',area:'Parrillero',date:today(),time:'12:00 - 17:00',guests:8,paid:true,status:'Confirmada',notes:''},
+  {id:2,u:'3B',area:'Salón de eventos',date:today(),time:'17:00 - 23:00',guests:35,paid:true,status:'Confirmada',notes:''},
+  {id:3,u:'2A',area:'Piscina',date:day(1),time:'09:00 - 13:00',guests:4,paid:false,status:'Confirmada',notes:''},
+  {id:4,u:'5A',area:'Parrillero',date:day(5),time:'18:00 - 23:00',guests:12,paid:true,status:'Confirmada',notes:''}],
+ visits:[
+  {id:1,u:'4B',name:'María Rojas',type:'Familiar',date:today(),time:'19:30',plate:'',code:'7314',status:'Autorizada',in:'',out:''},
+  {id:2,u:'3B',name:'Técnico de internet',type:'Servicio',date:today(),time:'10:00',plate:'',code:'5520',status:'Dentro',in:'10:04',out:''},
+  {id:3,u:'2A',name:'Pedro Gutiérrez',type:'Amistad',date:day(1),time:'15:00',plate:'3579PQR',code:'9081',status:'Autorizada',in:'',out:''}],
+ moves:[
+  {id:1,u:'1B',type:'Salida',date:today(),time:'08:00 - 12:00',company:'Mudanzas demo',guarantee:true,status:'Programado'},
+  {id:2,u:'5B',type:'Ingreso',date:day(2),time:'14:00 - 18:00',company:'Particular',guarantee:false,status:'Programado'}],
+ log:[{at:fdate(day(-1))+' 21:50',type:'Entrega de turno',text:'Sin novedades. Queda 1 sobre por entregar al 4B.',by:'Turno anterior',photo:''}],
+ cams:[{id:1,kind:'gate',at:stamp(),conf:94,status:'Por verificar',note:''}],
+ alerts:[
+  {id:1,cat:'Ascensor',u:'',place:'Torre A',text:'El ascensor se detiene entre el piso 2 y 3',prio:'Urgente',status:'Pendiente',at:stamp(),photo:'',tech:''},
+  {id:2,cat:'Puerta de garaje',u:'',place:'Sótano 1',text:'El portón no cierra completamente',prio:'Alta',status:'En atención',at:stamp(),photo:'',tech:'Técnico del portón (demo)'},
+  {id:3,cat:'Reporte de departamento',u:'3A',place:'Pasillo piso 3',text:'Fuga de agua junto a la puerta',prio:'Alta',status:'Pendiente',at:stamp(),photo:'',tech:''},
+  {id:4,cat:'Limpieza urgente',u:'',place:'Salón de eventos',text:'Vidrios rotos en el ingreso',prio:'Urgente',status:'Pendiente',at:stamp(),photo:'',tech:''}]
+};
+const nextId=l=>l.reduce((m,x)=>Math.max(m,x.id),0)+1;
+const byId=(l,id)=>l.find(x=>x.id==id);
+
+const P={cams:'M3 7h12v10H3zM15 11l6-4v10l-6-4',fix:'M14 7a4 4 0 0 0 5 5l-8 8a3 3 0 0 1-4-4l8-8M14 7a4 4 0 0 1 5-4l-3 3 2 2 3-3',home:'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',mail:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',bills:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',res:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',visits:'M6 21V3h12v18M3 21h18M14 12h.5',moves:'M2 6h11v11H2zM13 10h5l4 4v3h-9M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4',units:'M4 21V4h10v17M14 9h6v12M2 21h20M7 8h4M7 12h4M7 16h4',cars:'M4 16v-5l2-5h12l2 5v5zM4 11h16M7 16v3M17 16v3',log:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',reports:'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3',sos:'M12 3l10 18H2zM12 10v5M12 18h.01',turn:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l4 2',bell:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 22h4'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+const tag=s=>`<span class="tag ${/Entregad|Confirmad|Dentro|Pagad|Resuelto|Realizad|En uso/.test(s)?'ok':/Por |Pendiente|Esperando|Autorizada|Programado|Alta/.test(s)?'pen':/Rechaz|Sin |Vencid|Urgente/.test(s)?'bad':''}">${s}</span>`;
+const CATS=['Emergencia médica','Puerta de garaje','Ascensor','Puerta de acceso o intercomunicador','Reporte de departamento','Limpieza urgente','Agua o bomba','Electricidad o luces','Cámaras y seguridad','Otro'];
+const PRIO={Urgente:0,Alta:1,Normal:2};
+const unitOptions=sel=>'<option value="">Elegir departamento</option>'+UNITS.map(u=>`<option value="${u}" ${u==sel?'selected':''}>${u} - ${OWNERS[u]}</option>`).join('');
+
+function art(kind,label){
+ const shape=kind=='Paquete'?'<path d="M60 40l40-14 40 14v42l-40 16-40-16z" fill="#c8965a"/><path d="M60 40l40 15 40-15-40-14z" fill="#ddb177"/>':kind=='Sobre'?'<rect x="45" y="32" width="110" height="64" rx="4" fill="#fff"/><path d="M45 34l55 38 55-38" fill="none" stroke="#9aa5c4" stroke-width="3"/>':'<rect x="68" y="14" width="64" height="88" fill="#fff"/><path d="M78 32h44M78 46h44M78 60h30M78 84h44" stroke="#9aa5c4" stroke-width="4"/>';
+ return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 124"><rect width="200" height="124" fill="#dfe4f0"/>${shape}<text x="100" y="117" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#5d6782">${label}</text></svg>`)}
+const picOf=(x,k)=>x.photo||art(k,'Imagen de muestra');
+const thumb=(src,kind,id)=>`<button class="thumb" onclick="zoom('${kind}',${id})" aria-label="Ampliar foto"><img src="${src}" alt="Foto"></button>`;
+function zoom(k,id){const x=byId(D[k],id),src=x.photo||art(k=='mail'?x.type:'Factura','Imagen de muestra');sheet(`<h3>Departamento ${x.u||''}</h3><img class="shot" style="max-height:460px" src="${src}" alt="Foto ampliada"><button class="btn" onclick="closeSheet()">Cerrar</button>`)}
+
+function sheet(h){$('sheet').innerHTML=h;$('modal').style.display='flex'}
+function closeSheet(){$('modal').style.display='none'}
+function done(){closeSheet();render()}
+function msg(t,x){sheet(`<h3>${t}</h3><p>${x}</p><button class="btn" onclick="done()">Aceptar</button>`)}
+function warn(x){sheet(`<h3>Revisa los datos</h3><p>${x}</p><button class="btn" onclick="closeSheet()">Corregir</button>`)}
+
+const cameraField=()=>`<label class="camera">Tomar o elegir foto *<input type="file" accept="image/*" capture="environment" hidden onchange="takePhoto(this)"></label><img class="shot" id="preview" alt="Vista previa" ${photo?`src="${photo}"`:'hidden'}>`;
+function takePhoto(input){const f=input.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image(),screen=cur;
+ i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  if(screen!=cur)return;photo=c.toDataURL('image/jpeg',.8);const p=$('preview');if(p){p.src=photo;p.hidden=false}};
+ i.onerror=()=>warn('No se pudo leer la imagen. Usa un archivo JPG o PNG.');i.src=u}
+
+function sent(title,u,text,kind,id){sheet(`<h3>${title}</h3><p>Aviso enviado a la app del Depto. ${u} (simulado):<br><b>${text}</b></p>
+ ${navigator.canShare?`<button class="btn alt" onclick="share('${kind}',${id})">Compartir foto por otra app</button>`:''}<button class="btn" onclick="done()">Aceptar</button>`)}
+async function share(k,id){const x=byId(D[k],id);try{const b=await(await fetch(x.photo)).blob(),file=new File([b],'foto.jpg',{type:'image/jpeg'});
+ await navigator.share({files:[file],text:`Conserjería: llegó ${k=='mail'?'correspondencia':'una factura'} para el Depto. ${x.u}`})}catch(e){if(e.name!='AbortError')warn('Este dispositivo no permite compartir la foto desde aquí.')}}
+
+function go(v,f){if(v!=cur)photo='';cur=v;F=f||{};closeSheet();render();$('view').scrollTop=0}
+function setF(k,v){F[k]=v;const y=$('view').scrollTop;render();$('view').scrollTop=y}
+const tabs=(key,list,val)=>`<div class="tabs">${list.map(t=>`<button class="${val==t?'on':''}" onclick="setF('${key}','${t}')">${t}</button>`).join('')}</div>`;
+const unitFilter=()=>`<label for="fu">Filtrar por departamento</label><select id="fu" onchange="setF('u',this.value)" style="margin-bottom:10px"><option value="">Todos</option>${UNITS.map(u=>`<option ${F.u==u?'selected':''}>${u}</option>`).join('')}</select>`;
+const inUnit=x=>!F.u||x.u==F.u;
+const empty=t=>`<p style="padding:6px 2px">${t}</p>`;
+const pendingAlerts=()=>D.alerts.filter(a=>a.status!='Resuelto').length;
+
+const V={
+inicio(){
+ const k=[['mail',D.mail.filter(m=>m.status=='Por entregar').length,'paquetes y sobres por entregar'],['visits',D.visits.filter(v=>v.date==today()&&v.status!='Salió'&&v.status!='Rechazada').length,'visitas de hoy en curso'],['res',D.res.filter(r=>r.date==today()).length,'reservas para hoy'],['moves',D.moves.filter(m=>m.date==today()).length,'traslados hoy']];
+ const mods=[['cams','Cámaras IA'],['alertas','Fallas y urgencias'],['mail','Correspon&shy;dencia'],['bills','Facturas'],['res','Reservas'],['visits','Visitas'],['units','Departa&shy;mentos'],['cars','Vehículos'],['moves','Traslados'],['log','Novedades'],['reports','Reportes'],['sos','Emergencia'],['turn','Cerrar turno']];
+ return `<p style="margin-bottom:10px"><b>${esc(me.n)}</b> · ${esc(me.t)} · ${fdate(today())}</p>
+ ${(n=>n?`<button class="banner" onclick="go('alertas')">${n} ${n>1?'fallas urgentes':'falla urgente'} sin resolver. Ver ahora</button>`:'')(D.alerts.filter(a=>a.prio=='Urgente'&&a.status!='Resuelto').length)}
+ ${(n=>n?`<button class="banner" style="background:var(--n)" onclick="go('cams')">${n} ${n>1?'detecciones':'detección'} de cámara por verificar</button>`:'')(camPending())}
+ <div class="kpis">${k.map(x=>`<button class="kpi" onclick="go('${x[0]}')"><span class="num">${x[1]}</span>${x[2]}</button>`).join('')}</div>
+ <h3>Módulos</h3><div class="grid">${mods.map(m=>`<button class="tile" onclick="go('${m[0]}')"><i>${ic(m[0]=='alertas'?'fix':m[0])}</i>${m[1]}</button>`).join('')}</div>`},
+
+mail(){const t=F.t||'Registrar';let h=tabs('t',['Registrar','Por entregar','Entregado'],t);
+ if(t=='Registrar')return h+`<div class="card"><label for="mu">Departamento *</label><select id="mu">${unitOptions(F.u)}</select>
+  <label for="mt">Tipo</label><select id="mt"><option>Paquete</option><option>Sobre</option><option>Delivery</option><option>Documento notarial o judicial</option></select>
+  <label for="mf">Remitente o empresa</label><input id="mf">${cameraField()}<button class="btn" onclick="addMail()">Registrar y avisar al departamento</button></div>`;
+ const l=D.mail.filter(m=>m.status==t&&inUnit(m));
+ return h+unitFilter()+(l.map(m=>`<div class="card"><div class="row">${thumb(picOf(m,m.type),'mail',m.id)}<div style="flex:1"><b>Depto. ${m.u} · ${m.type}</b><p>${esc(m.from)||'Sin remitente'}<br>Recibido ${m.at}${m.by?'<br>Entregado a '+esc(m.by):''}</p></div>${tag(m.status)}</div>
+  ${m.status=='Por entregar'?`<button class="btn" onclick="deliverAsk(${m.id})">Entregar</button>`:''}</div>`).join('')||empty('No hay correspondencia en esta lista.'))},
+
+bills(){const t=F.t||'Cargar';let h=tabs('t',['Cargar','Enviadas'],t);
+ if(t=='Cargar')return h+`<div class="card"><label for="bu">Departamento *</label><select id="bu">${unitOptions(F.u)}</select>
+  <label for="bs">Servicio</label><select id="bs"><option>Luz</option><option>Agua</option><option>Gas</option><option>Internet</option><option>TV por cable</option><option>Teléfono</option><option>Otro</option></select>
+  <label for="ba">Monto en Bs (opcional)</label><input id="ba" type="number" min="0" step="0.01" inputmode="decimal">
+  <label for="bd">Fecha de vencimiento *</label><input id="bd" type="date">${cameraField()}<button class="btn" onclick="addBill()">Cargar y avisar al departamento</button></div>`;
+ return h+unitFilter()+(D.bills.filter(inUnit).map(b=>`<div class="card"><div class="row">${thumb(picOf(b,'Factura'),'bills',b.id)}<div style="flex:1"><b>Depto. ${b.u} · ${b.service}</b><p>${b.amount?'Bs '+b.amount.toFixed(2)+' · ':''}Vence ${fdate(b.due)}<br>Cargada ${b.at}</p></div>${tag(b.due<today()?'Vencida':'Enviada')}</div></div>`).join('')||empty('No hay facturas cargadas.'))},
+
+res(){const t=F.t||'Hoy',a=F.a||'';
+ const l=D.res.filter(r=>(t=='Hoy'?r.date==today():t=='Próximas'?r.date>today():true)&&inUnit(r)&&(!a||r.area==a)).sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
+ return tabs('t',['Hoy','Próximas','Todas'],t)+`<label for="fa">Área común</label><select id="fa" onchange="setF('a',this.value)"><option value="">Todas</option>${['Piscina','Parrillero','Salón de eventos'].map(x=>`<option ${a==x?'selected':''}>${x}</option>`).join('')}</select>`+unitFilter()+
+ (l.map(r=>`<div class="card"><div class="row"><div><b>${r.area}</b><p>Depto. ${r.u} · ${OWNERS[r.u]}<br>${fdate(r.date)} · ${r.time}<br>${r.guests} invitados · ${r.paid?'Pago confirmado':'<b style="color:var(--r)">Pago pendiente</b>'}${r.notes?'<br>Observación: '+esc(r.notes):''}</p></div>${tag(r.status)}</div>
+ ${r.status=='Confirmada'&&r.date==today()?(r.paid?`<button class="btn" onclick="byId(D.res,${r.id}).status='En uso';addLog('Área común','Se entregó ${r.area} al Depto. ${r.u}');render()">Entregar área</button>`:'<p>No entregar hasta que el pago esté confirmado.</p>'):''}
+ ${r.status=='En uso'?`<button class="btn" onclick="returnAsk(${r.id})">Recibir área</button>`:''}</div>`).join('')||empty('No hay reservas con esos filtros.'))},
+
+visits(){const t=F.t||'Hoy';let h=tabs('t',['Hoy','Todas','Nueva'],t);
+ if(t=='Nueva')return h+`<div class="card"><p>Para visitas no anunciadas: el residente debe autorizar antes del ingreso.</p><label for="vu">Departamento *</label><select id="vu">${unitOptions(F.u)}</select>
+  <label for="vn">Nombre del visitante *</label><input id="vn"><label for="vt">Tipo</label><select id="vt"><option>Familiar</option><option>Amistad</option><option>Delivery</option><option>Servicio</option></select>
+  <label for="vp">Placa (opcional)</label><input id="vp" autocapitalize="characters"><button class="btn" onclick="addVisit()">Pedir autorización</button></div>`;
+ h+=`<div class="card"><label for="vc" style="margin-top:0">Validar pase por código</label><div class="two"><input id="vc" inputmode="numeric" maxlength="4" placeholder="4 dígitos"><button class="btn" style="margin:0" onclick="checkCode()">Validar</button></div></div>`+unitFilter();
+ const l=D.visits.filter(v=>(t=='Todas'||v.date==today())&&inUnit(v));
+ return h+(l.map(visitCard).join('')||empty('No hay visitas registradas.'))},
+
+units(){if(!F.u)return `<div class="units">${UNITS.map(u=>{const n=D.mail.filter(m=>m.u==u&&m.status=='Por entregar').length;return `<button class="unit" onclick="setF('u','${u}')"><b>${u}</b><p>${OWNERS[u]}</p>${n?tag(n+' Por entregar'):''}</button>`}).join('')}</div>`;
+ const u=F.u,i=INFO[u];
+ return `<button class="btn alt" style="margin:0 0 10px" onclick="setF('u','')">Ver todos los departamentos</button>
+ <div class="card"><b>Departamento ${u}</b><p>${OWNERS[u]}<br>${i?`${i.role} · ${i.people} personas registradas<br>Vehículo ${i.car} · Parqueo ${i.park}`:'Sin datos adicionales en la demostración'}</p>
+ <button class="btn alt" onclick="msg('Llamada simulada','En la app real se llamaría al intercomunicador del Depto. ${u}.')">Llamar al departamento</button></div>
+ <div class="grid">${[['mail','Correspon&shy;dencia',D.mail],['bills','Facturas',D.bills],['res','Reservas',D.res],['visits','Visitas',D.visits]].map(m=>`<button class="tile" onclick="go('${m[0]}',{u:'${u}',t:'${{mail:'Por entregar',bills:'Enviadas',res:'Todas',visits:'Todas'}[m[0]]}'})"><i>${ic(m[0])}</i>${m[1]} (${m[2].filter(x=>x.u==u&&x.status!='Entregado').length})</button>`).join('')}</div>`},
+
+cars(){return `<label for="pq" style="margin-top:0">Buscar por placa</label><input id="pq" autocapitalize="characters" placeholder="Ejemplo: 1234ABC" oninput="F.q=this.value;$('pr').innerHTML=carList()" value="${esc(F.q||'')}"><div id="pr" style="margin-top:12px">${carList()}</div>`},
+
+moves(){return D.moves.map(m=>`<div class="card"><div class="row"><div><b>${m.type} · Depto. ${m.u}</b><p>${fdate(m.date)} · ${m.time}<br>${esc(m.company)}</p></div>${tag(m.status)}</div><p style="margin-top:6px">Garantía: ${tag(m.guarantee?'Pagada':'Sin pago')}</p>
+ ${m.status=='Programado'&&m.date==today()&&m.guarantee?`<button class="btn" onclick="byId(D.moves,${m.id}).status='Realizado';addLog('Traslado','${m.type} del Depto. ${m.u} realizado');render()">Marcar como realizado</button>`:''}
+ ${m.guarantee?'':'<p>No permitir el traslado sin la garantía pagada.</p>'}</div>`).join('')},
+
+log(){return `<div class="card"><label for="lt" style="margin-top:0">Tipo</label><select id="lt"><option>Novedad</option><option>Incidente</option><option>Mantenimiento</option><option>Ronda de seguridad</option></select>
+ <label for="lx">Detalle *</label><textarea id="lx" rows="3"></textarea>${cameraField().replace(' *<input','<input')}<button class="btn" onclick="saveLog()">Guardar en el libro</button></div>
+ <h3>Libro de novedades</h3>${D.log.map((l,i)=>`<div class="card"><b>${l.type}</b><p>${esc(l.text)}<br>${l.at} · ${esc(l.by)}</p>${l.photo?`<img class="shot" src="${l.photo}" alt="Foto de la novedad">`:''}</div>`).join('')}`},
+
+reports(){const r=[['mail','Correspondencia',D.mail],['bills','Facturas',D.bills],['res','Reservas',D.res],['visits','Visitas',D.visits],['log','Novedades',D.log],['alerts','Fallas y urgencias',D.alerts],['cams','Eventos de cámaras',D.cams]];
+ return `<p style="margin-bottom:10px">Descarga en CSV, que se abre con Excel.</p><label for="ru">Departamento</label><select id="ru" style="margin-bottom:12px"><option value="">Todos</option>${UNITS.map(u=>`<option>${u}</option>`).join('')}</select>`+
+ r.map(x=>`<div class="card"><div class="row"><div><b>${x[1]}</b><p>${x[2].length} registros</p></div></div><button class="btn alt" onclick="csv('${x[0]}')">Descargar reporte</button></div>`).join('')},
+
+cams(){const t=F.t||'Detecciones';let h=tabs('t',['Detecciones','Historial','Probar'],t);
+ if(t=='Probar')return h+`<div class="card sim"><p>Simula lo que enviaría el sistema de cámaras.</p>${Object.entries(EV).map(([k,e])=>`<button class="btn" onclick="detect('${k}')">Simular: ${e.title.toLowerCase()}</button>`).join('')}</div>`;
+ const l=D.cams.filter(c=>(c.status=='Por verificar')==(t=='Detecciones'));
+ return h+'<p style="margin-bottom:10px">Detecciones simuladas con imágenes ilustrativas. Verifica siempre antes de actuar.</p>'+(l.map(c=>{const e=EV[c.kind];return `<div class="card ${c.status=='Por verificar'?'urgent':''}"><div class="row"><div><b>${e.title}</b><p>${e.cam}<br>${c.at} · Confianza ${c.conf}%</p></div>${tag(c.status)}</div>
+  <img class="frame" src="${frame(c.kind)}" alt="Imagen ilustrativa: ${e.title}">${c.note?`<p style="margin-top:6px">${esc(c.note)}</p>`:''}
+  ${c.status=='Por verificar'?`<p style="margin-top:8px"><b>Qué hacer:</b> ${e.todo}</p><button class="btn" onclick="confirmCam(${c.id})">Confirmar y abrir reporte</button>${c.kind=='fall'?'<a class="btn red" style="text-decoration:none" href="tel:119">Llamar a bomberos 119</a>':''}${c.kind=='car'?`<button class="btn alt" onclick="askUnit(${c.id})">Consultar a un departamento</button>`:''}<button class="btn alt" onclick="falseAsk(${c.id})">Falsa alarma</button>`:''}</div>`}).join('')||empty(t=='Detecciones'?'No hay detecciones por verificar.':'Aún no hay detecciones atendidas.'))},
+
+alertas(){const t=F.t||'Abiertas';let h=tabs('t',['Abiertas','Resueltas','Reportar'],t);
+ if(t=='Reportar')return h+`<div class="card"><label for="rc">Qué está fallando *</label><select id="rc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select>
+  <label for="ru2">Reportado por</label><select id="ru2"><option value="">Conserjería</option>${UNITS.map(u=>`<option value="${u}">Depto. ${u}</option>`).join('')}</select>
+  <label for="rp">Lugar *</label><input id="rp" placeholder="Ejemplo: sótano 1, piso 3">
+  <label for="rx">Descripción *</label><textarea id="rx" rows="3"></textarea>
+  <label for="rr">Prioridad</label><select id="rr"><option>Urgente</option><option selected>Alta</option><option>Normal</option></select>
+  ${cameraField().replace(' *<input','<input')}<button class="btn" onclick="addAlert()">Registrar notificación</button></div>`;
+ const c=F.c||'';
+ const l=D.alerts.filter(a=>(a.status=='Resuelto')==(t=='Resueltas')&&(!c||a.cat==c)).sort((x,y)=>PRIO[x.prio]-PRIO[y.prio]);
+ return h+`<label for="fc" style="margin-top:0">Categoría</label><select id="fc" onchange="setF('c',this.value)" style="margin-bottom:10px"><option value="">Todas</option>${CATS.map(x=>`<option ${c==x?'selected':''}>${x}</option>`).join('')}</select>`+
+ (l.map(a=>`<div class="card ${a.prio=='Urgente'&&a.status!='Resuelto'?'urgent':''}"><div class="row"><div><b>${a.cat}</b><p>${esc(a.place)}${a.u?' · Depto. '+a.u:''}</p></div>${tag(a.status)}</div>
+  <p style="margin:6px 0">${esc(a.text)}</p>${tag(a.prio)}<p style="margin-top:6px">Reportado ${a.at}${a.tech?'<br>Responsable: '+esc(a.tech):''}</p>
+  ${a.photo?`<img class="shot" src="${a.photo}" alt="Foto de la falla">`:''}
+  ${a.status=='Pendiente'?`<button class="btn" onclick="assignAsk(${a.id})">Asignar responsable</button>`:''}
+  ${a.status!='Resuelto'?`<button class="btn alt" onclick="notifyAsk(${a.id})">Avisar a residentes o administración</button><button class="btn alt" onclick="resolveAsk(${a.id})">Marcar como resuelto</button>`:''}</div>`).join('')||empty('No hay notificaciones en esta lista.'))},
+
+sos(){return `<div class="card"><b>Alerta general</b><p>Avisa a todos los departamentos y a la administración.</p><button class="btn red" onclick="sosAsk()">Enviar alerta de emergencia</button></div>
+ ${[['Policía','110'],['Bomberos','119'],['Administración','Número por configurar'],['Mantenimiento de ascensor','Número por configurar']].map(c=>`<div class="card"><div class="row"><div><b>${c[0]}</b><p>${c[1]}</p></div>${/^\d+$/.test(c[1])?`<a class="tag" href="tel:${c[1]}">Llamar</a>`:''}</div></div>`).join('')}`},
+
+turn(){const m=D.mail.filter(x=>x.status=='Por entregar'),inside=D.visits.filter(v=>v.status=='Dentro'),use=D.res.filter(r=>r.status=='En uso');
+ return `<div class="card"><b>Resumen para el siguiente turno</b><p>Correspondencia por entregar: <b>${m.length}</b><br>Visitas aún dentro: <b>${inside.length}</b>${inside.map(v=>`<br>- ${esc(v.name)} (Depto. ${v.u})`).join('')}<br>Áreas en uso: <b>${use.length}</b><br>Fallas abiertas: <b>${pendingAlerts()}</b><br>Detecciones por verificar: <b>${camPending()}</b></p>
+ <label for="tn">Observaciones</label><textarea id="tn" rows="3"></textarea><button class="btn" onclick="closeTurn()">Entregar turno</button></div>`}
+};
+
+function visitCard(v){return `<div class="card"><div class="row"><div><b>${esc(v.name)}</b><p>Depto. ${v.u} · ${v.type}<br>${fdate(v.date)} · ${v.time}${v.plate?' · Placa '+esc(v.plate):''}${v.in?'<br>Ingresó '+v.in:''}${v.out?' · Salió '+v.out:''}</p></div>${tag(v.status)}</div>
+ ${v.status=='Autorizada'&&v.date==today()?`<button class="btn" onclick="enterVisit(${v.id})">Registrar ingreso</button>`:''}
+ ${v.status=='Dentro'?`<button class="btn alt" onclick="exitVisit(${v.id})">Registrar salida</button>`:''}
+ ${v.status=='Esperando respuesta'?`<p>Respuesta del residente (simulación):</p><div class="two"><button class="btn" onclick="reply(${v.id},'Autorizada')">Autoriza</button><button class="btn alt" onclick="reply(${v.id},'Rechazada')">Rechaza</button></div>`:''}</div>`}
+function carList(){const q=(F.q||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ const l=[...Object.entries(INFO).map(([u,i])=>({pl:i.car,u,who:'Residente · Parqueo '+i.park})),...D.visits.filter(v=>v.plate&&v.status!='Rechazada').map(v=>({pl:v.plate,u:v.u,who:'Visita: '+v.name+' · '+fdate(v.date)}))].filter(c=>c.pl.includes(q));
+ return l.map(c=>`<div class="card"><div class="row"><div><b style="letter-spacing:1px">${esc(c.pl)}</b><p>Depto. ${c.u}<br>${esc(c.who)}</p></div></div></div>`).join('')||'<div class="card"><b>Placa no registrada</b><p>No permitir el ingreso sin autorización de un departamento.</p></div>'}
+
+function addMail(){const u=$('mu').value;if(!u||!photo)return warn('Elige el departamento y toma la foto de lo que llegó.');
+ const m={id:nextId(D.mail),u,type:$('mt').value,from:$('mf').value.trim(),at:stamp(),code:String(1000+Math.floor(Math.random()*9000)),status:'Por entregar',photo,by:''};
+ D.mail.unshift(m);photo='';render();sent('Correspondencia registrada',u,`Llegó: ${m.type}. Código de retiro ${m.code}.`,'mail',m.id)}
+function deliverAsk(id){const m=byId(D.mail,id);sheet(`<h3>Entregar al Depto. ${m.u}</h3><label for="dc">Código de retiro que muestra el residente</label><input id="dc" inputmode="numeric" maxlength="4"><label for="dn">Nombre de quien recibe</label><input id="dn">
+ <p style="margin-top:8px">Código de esta demostración: ${m.code}</p><button class="btn" onclick="deliver(${id})">Confirmar entrega</button><button class="btn alt" onclick="closeSheet()">Cancelar</button>`)}
+function deliver(id){const m=byId(D.mail,id),c=$('dc'),n=$('dn').value.trim();
+ if(c.value.trim()!=m.code){c.style.borderColor='var(--r)';c.value='';c.placeholder='Código incorrecto';return}
+ if(!n){$('dn').style.borderColor='var(--r)';$('dn').placeholder='Escribe el nombre';return}
+ m.status='Entregado';m.by=n+', '+stamp();done()}
+
+function addBill(){const u=$('bu').value,due=$('bd').value,a=+$('ba').value||0;if(!u||!due||!photo)return warn('Elige el departamento, la fecha de vencimiento y toma la foto de la factura.');
+ if(a<0)return warn('El monto no puede ser negativo.');
+ const b={id:nextId(D.bills),u,service:$('bs').value,amount:a,due,at:stamp(),photo};D.bills.unshift(b);photo='';render();
+ sent('Factura cargada',u,`Factura de ${b.service.toLowerCase()}, vence el ${fdate(due)}.`,'bills',b.id)}
+
+function returnAsk(id){const r=byId(D.res,id);sheet(`<h3>Recibir ${r.area}</h3><label for="rn">Estado y observaciones</label><textarea id="rn" rows="3" placeholder="Limpieza, daños, objetos olvidados"></textarea><button class="btn" onclick="returnArea(${id})">Confirmar recepción</button><button class="btn alt" onclick="closeSheet()">Cancelar</button>`)}
+function returnArea(id){const r=byId(D.res,id);r.notes=$('rn').value.trim()||'Sin observaciones';r.status='Realizada';addLog('Área común',`Se recibió ${r.area} del Depto. ${r.u}: ${r.notes}`);done()}
+
+function enterVisit(id){const v=byId(D.visits,id);v.status='Dentro';v.in=hhmm();render()}
+function exitVisit(id){const v=byId(D.visits,id);v.status='Salió';v.out=hhmm();render()}
+function reply(id,s){byId(D.visits,id).status=s;render()}
+function addVisit(){const u=$('vu').value,n=$('vn').value.trim();if(!u||!n)return warn('Elige el departamento y escribe el nombre del visitante.');
+ D.visits.unshift({id:nextId(D.visits),u,name:n,type:$('vt').value,date:today(),time:hhmm(),plate:$('vp').value.toUpperCase().replace(/[^A-Z0-9]/g,''),code:'',status:'Esperando respuesta',in:'',out:''});
+ go('visits',{t:'Hoy'});msg('Solicitud enviada',`Se pidió autorización al Depto. ${u} (simulado).`)}
+function checkCode(){const c=$('vc').value.trim(),v=c&&D.visits.find(x=>x.code==c);
+ if(!v)return msg('Pase no válido','El código no corresponde a ninguna visita autorizada.');
+ if(v.status!='Autorizada'||v.date!=today())return msg('No permitir el ingreso',`Pase de ${esc(v.name)}: estado ${v.status}, fecha ${fdate(v.date)}.`);
+ sheet(`<h3>Pase válido</h3><p><b>${esc(v.name)}</b><br>Depto. ${v.u} · ${v.time}<br>Verifica su documento antes del ingreso.</p><button class="btn" onclick="enterVisit(${v.id});closeSheet()">Registrar ingreso</button><button class="btn alt" onclick="closeSheet()">Cancelar</button>`)}
+
+function addLog(type,text,pic){D.log.unshift({at:stamp(),type,text,by:me.n,photo:pic||''})}
+function saveLog(){const x=$('lx').value.trim();if(!x)return warn('Escribe el detalle de la novedad.');addLog($('lt').value,x,photo);photo='';render()}
+const EV={
+ gate:{title:'El portón no cierra',cam:'Cámara 1 · Ingreso de garaje',cat:'Puerta de garaje',prio:'Alta',place:'Ingreso de garaje',todo:'revisa que no haya obstáculos, vigila el ingreso y llama al técnico del portón.'},
+ fall:{title:'Persona caída',cam:'Cámara 2 · Lobby',cat:'Emergencia médica',prio:'Urgente',place:'Lobby',todo:'acude de inmediato, pide asistencia médica y no muevas a la persona salvo peligro.'},
+ car:{title:'Vehículo no identificado en el garaje',cam:'Cámara 3 · Puerta de garaje',cat:'Cámaras y seguridad',prio:'Alta',place:'Puerta de garaje',todo:'no abras el portón, pide identificación y consulta al departamento que visita.'}};
+const camPending=()=>D.cams.filter(c=>c.status=='Por verificar').length;
+function frame(k){
+ const car='<rect x="95" y="105" width="130" height="38" rx="9" fill="#8b96b3"/><path d="M120 105l16-24h50l18 24z" fill="#a8b2cc"/><circle cx="123" cy="145" r="13" fill="#111"/><circle cx="198" cy="145" r="13" fill="#111"/>';
+ const art={gate:'<rect x="60" y="30" width="200" height="140" fill="#0f1628"/><path d="M60 30h200v55H60z" fill="#6b748f"/><path d="M60 44h200M60 58h200M60 72h200" stroke="#47506b" stroke-width="2"/>',
+  fall:'<circle cx="92" cy="142" r="14" fill="#e0b18f"/><path d="M108 142h70l42-14M178 142l45 14M130 142l-8 20" stroke="#8fa3d8" stroke-width="15" stroke-linecap="round" fill="none"/>',
+  car:car+'<rect x="141" y="125" width="42" height="13" fill="#fff"/><text x="162" y="135" font-size="11" text-anchor="middle" fill="#111">¿ ? ¿</text>'}[k];
+ const box={gate:[60,85,200,85],fall:[74,115,168,58],car:[88,74,146,86]}[k];
+ return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-family="sans-serif"><rect width="320" height="200" fill="#222c45"/><path d="M0 170h320v30H0z" fill="#39435f"/>${art}<rect x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" fill="none" stroke="#ff4d67" stroke-width="3"/><text x="10" y="18" font-size="11" fill="#ffc857">SIMULACIÓN</text><text x="310" y="18" font-size="11" fill="#fff" text-anchor="end">CAM ${{gate:1,fall:2,car:3}[k]}</text></svg>`)}
+function detect(kind){const c={id:nextId(D.cams),kind,at:stamp(),conf:82+Math.floor(Math.random()*15),status:'Por verificar',note:''};D.cams.unshift(c);render();
+ sheet(`<h3 style="color:var(--r);margin-top:0">${EV[kind].title}</h3><p>${EV[kind].cam}</p><img class="frame" src="${frame(kind)}" alt="Imagen ilustrativa"><button class="btn red" onclick="go('cams')">Verificar ahora</button><button class="btn alt" onclick="done()">Ver después</button>`)}
+function confirmCam(id){const c=byId(D.cams,id),e=EV[c.kind];if(c.status!='Por verificar')return;
+ c.status='Confirmado';c.note=(c.note?c.note+' ':'')+'Confirmado por '+me.n+'.';
+ D.alerts.unshift({id:nextId(D.alerts),cat:e.cat,u:'',place:e.place,text:e.title+' (detectado por cámara)',prio:e.prio,status:'Pendiente',at:stamp(),photo:frame(c.kind),tech:''});
+ addLog('Incidente',`Cámara: ${e.title} en ${e.place}, confirmado`);go('alertas')}
+function falseAsk(id){sheet(`<h3>¿Marcar como falsa alarma?</h3><label for="fx">Qué viste al verificar *</label><textarea id="fx" rows="2"></textarea><button class="btn" onclick="falseCam(${id})">Sí, es falsa alarma</button>${cancel}`)}
+function falseCam(id){const c=byId(D.cams,id),x=$('fx').value.trim();if(!x){$('fx').placeholder='Describe lo que verificaste';$('fx').style.borderColor='var(--r)';return}
+ c.status='Falsa alarma';c.note=x;addLog('Novedad',`Falsa alarma de cámara (${EV[c.kind].title}): ${x}`);done()}
+function askUnit(id){sheet(`<h3>Consultar a un departamento</h3><label for="au">Departamento</label><select id="au">${unitOptions()}</select><label for="ap">Placa que observas</label><input id="ap" autocapitalize="characters"><button class="btn" onclick="sendUnit(${id})">Pedir autorización</button>${cancel}`)}
+function sendUnit(id){const u=$('au').value,pl=$('ap').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!u){$('au').style.borderColor='var(--r)';return}
+ const c=byId(D.cams,id);c.note=`Consultado al Depto. ${u}${pl?', placa '+pl:''}.`;
+ D.visits.unshift({id:nextId(D.visits),u,name:'Conductor por identificar',type:'Visita en vehículo',date:today(),time:hhmm(),plate:pl,code:'',status:'Esperando respuesta',in:'',out:''});
+ go('visits',{t:'Hoy'});msg('Consulta enviada (simulada)',`El Depto. ${u} debe autorizar. Después vuelve a Cámaras IA para cerrar la detección.`)}
+function addAlert(){const place=$('rp').value.trim(),text=$('rx').value.trim();
+ if(!place||!text)return warn('Indica el lugar y describe la falla.');
+ const a={id:nextId(D.alerts),cat:$('rc').value,u:$('ru2').value,place,text,prio:$('rr').value,status:'Pendiente',at:stamp(),photo,tech:''};
+ D.alerts.unshift(a);addLog('Incidente',`${a.cat} en ${a.place}: ${a.text}`,a.photo);photo='';go('alertas');msg('Notificación registrada','Quedó en la lista de abiertas.')}
+const cancel='<button class="btn alt" onclick="closeSheet()">Cancelar</button>';
+function assignAsk(id){sheet(`<h3>Asignar responsable</h3><label for="at">Técnico, empresa o personal</label><input id="at"><button class="btn" onclick="assign(${id})">Pasar a en atención</button>${cancel}`)}
+function assign(id){const a=byId(D.alerts,id),t=$('at').value.trim();if(!t){$('at').placeholder='Escribe el responsable';$('at').style.borderColor='var(--r)';return}
+ a.tech=t;a.status='En atención';addLog('Mantenimiento',`${a.cat} (${a.place}) asignado a ${t}`);done()}
+function notifyAsk(id){const a=byId(D.alerts,id);sheet(`<h3>Enviar aviso</h3><label for="nd">Destinatario</label><select id="nd">${a.u?`<option>Depto. ${a.u}</option>`:''}<option>Todos los departamentos</option><option>Administración</option></select>
+ <label for="nm">Mensaje</label><textarea id="nm" rows="3">${esc(a.cat+' en '+a.place+': '+a.text+'. Estamos atendiendo el problema.')}</textarea><button class="btn" onclick="sendNotice()">Enviar aviso</button>${cancel}`)}
+function sendNotice(){const d=$('nd').value,m=$('nm').value.trim();if(!m)return;addLog('Aviso',`Enviado a ${d}: ${m}`);msg('Aviso enviado (simulado)','Destinatario: '+d)}
+function resolveAsk(id){sheet(`<h3>Cerrar notificación</h3><label for="rs">Qué se hizo *</label><textarea id="rs" rows="3"></textarea><button class="btn" onclick="resolve(${id})">Marcar como resuelto</button>${cancel}`)}
+function resolve(id){const a=byId(D.alerts,id),x=$('rs').value.trim();if(!x){$('rs').placeholder='Describe la solución';$('rs').style.borderColor='var(--r)';return}
+ a.status='Resuelto';addLog('Mantenimiento',`Resuelto: ${a.cat} (${a.place}). ${x}`);done()}
+function sosAsk(){sheet(`<h3>¿Enviar alerta a todo el condominio?</h3><p>Úsala solo ante una emergencia real.</p><button class="btn red" onclick="addLog('Incidente','Alerta general de emergencia enviada');msg('Alerta enviada (simulada)','No se avisó a nadie: es una demostración. Ante una emergencia real llama al 110 o 119.')">Sí, enviar</button><button class="btn alt" onclick="closeSheet()">Cancelar</button>`)}
+function closeTurn(){const m=D.mail.filter(x=>x.status=='Por entregar').length,i=D.visits.filter(v=>v.status=='Dentro').length;
+ addLog('Entrega de turno',`${m} envíos por entregar, ${i} visitas dentro, ${pendingAlerts()} fallas abiertas, ${camPending()} detecciones por verificar. ${$('tn').value.trim()}`);
+ $('login').style.display='flex';$('who').value='';$('who').placeholder='Nombre del conserje entrante';go('inicio')}
+
+function csv(k){const u=$('ru').value;
+ const H={mail:[['Departamento','u'],['Tipo','type'],['Remitente','from'],['Recibido','at'],['Estado','status'],['Entregado a','by']],
+  bills:[['Departamento','u'],['Servicio','service'],['Monto Bs','amount'],['Vencimiento','due'],['Cargada','at']],
+  res:[['Departamento','u'],['Área','area'],['Fecha','date'],['Horario','time'],['Invitados','guests'],['Estado','status'],['Observaciones','notes']],
+  visits:[['Departamento','u'],['Visitante','name'],['Tipo','type'],['Fecha','date'],['Hora','time'],['Placa','plate'],['Estado','status'],['Ingreso','in'],['Salida','out']],
+  cams:[['Evento','event'],['Cámara','cam'],['Fecha','at'],['Confianza %','conf'],['Estado','status'],['Observación','note']],
+  alerts:[['Categoría','cat'],['Departamento','u'],['Lugar','place'],['Descripción','text'],['Prioridad','prio'],['Estado','status'],['Reportado','at'],['Responsable','tech']],
+  log:[['Fecha','at'],['Tipo','type'],['Detalle','text'],['Conserje','by']]}[k];
+ const q=s=>'"'+String(s??'').replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';
+ const rows=k=='cams'?D.cams.map(c=>({...c,event:EV[c.kind].title,cam:EV[c.kind].cam})):D[k].filter(x=>!u||k=='log'||x.u==u);
+ const text='﻿'+[H.map(h=>h[0]),...rows.map(x=>H.map(h=>h[1]=='date'||h[1]=='due'?fdate(x[h[1]]):x[h[1]]))].map(r=>r.map(q).join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=`reporte_${k}${u&&k!='log'&&k!='cams'?'_'+u:''}.csv`;a.click()}
+
+const TITLES={inicio:'Conserjería',mail:'Correspondencia',bills:'Facturas de servicios',res:'Reservas de áreas',visits:'Visitas',units:'Departamentos',cars:'Vehículos',moves:'Traslados',log:'Libro de novedades',reports:'Reportes',alertas:'Fallas y urgencias',cams:'Cámaras IA',sos:'Emergencia',turn:'Entrega de turno'};
+function render(){$('title').textContent=TITLES[cur];$('view').innerHTML=V[cur]();$('badge').textContent=(pendingAlerts()+camPending())||'';
+ $('nav').innerHTML=[['inicio','home','Inicio'],['mail','mail','Buzón'],['visits','visits','Visitas'],['res','res','Reservas'],['bills','bills','Facturas']].map(n=>`<button class="${cur==n[0]?'on':''}" onclick="go('${n[0]}')"><i>${ic(n[1])}</i>${n[2]}</button>`).join('')}
+function start(){me={n:$('who').value.trim()||'Conserje de turno',t:$('turn').value};$('login').style.display='none';go('inicio')}
+const fit=()=>$('phone').style.zoom=Math.min(1,(innerHeight-12)/862,(innerWidth-12)/408);
+addEventListener('resize',fit);fit();
+$('bell').innerHTML=ic('bell');render();
+</script>
+</body>
+</html>
